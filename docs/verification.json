@@ -1,0 +1,36 @@
+{
+  "synthetic_only": true,
+  "results": {
+    "baseline": {
+      "training": "completed",
+      "smoke_only": true,
+      "checkpoint_reloaded": true,
+      "inference_mode": "inference",
+      "annotated_image_saved": true,
+      "evaluation_executed": true,
+      "dataset_fingerprint": "73d16ab7c05b93471f77c2c4ae4cee420b22c7d32decaed717dff25282954294"
+    },
+    "dccsp": {
+      "training": "completed",
+      "smoke_only": true,
+      "checkpoint_reloaded": true,
+      "inference_mode": "inference",
+      "annotated_image_saved": true,
+      "evaluation_executed": true,
+      "dataset_fingerprint": "73d16ab7c05b93471f77c2c4ae4cee420b22c7d32decaed717dff25282954294"
+    }
+  },
+  "verified_at": "2026-12-09T04:06:11.455Z",
+  "tests_passed": 28,
+  "lint": "passed",
+  "real_dataset_trained": false,
+  "physical_camera_tested": false,
+  "versions": {
+    "ultralytics": "8.3.168",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "Pillow": "13.0.0",
+    "pytest": "9.2.0",
+    "fastapi": "0.141.1"
+  }
+}

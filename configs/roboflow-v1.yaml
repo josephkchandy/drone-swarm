@@ -1,0 +1,7 @@
+# Reproduce the earlier dataset selection; audit the actual export before training.
+workspace: thesis-kjmym
+project: mosquito-breeding-grounds
+version: 1
+format: yolov8
+source_url: https://universe.roboflow.com/thesis-kjmym/mosquito-breeding-grounds/dataset/1
+license: CC BY 4.0 (as listed by the dataset publisher)
