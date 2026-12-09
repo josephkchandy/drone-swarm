@@ -1,0 +1,284 @@
+{
+  "audited_at": "2026-12-09T04:46:28.493Z",
+  "source_url": "https://universe.roboflow.com/thesis-kjmym/mosquito-breeding-grounds/dataset/1",
+  "source_version": 1,
+  "export_format": "yolov8",
+  "publisher_license": "CC BY 4.0",
+  "archive_sha256": "460b594cb1dc55eb04c09c14790bd0f3614660dabfea33e38f7953270c0c4d78",
+  "archive_size_bytes": 33980426,
+  "audit_ok": false,
+  "dataset_fingerprint": "8865f710f00f5d1d43246174d767f5856eb0eabb2bfd88d320cbef07539cde72",
+  "class_order": [
+    "Clogged Gutters",
+    "Cluttered Areas with Stagnant Water",
+    "Containers with Stagnant Water",
+    "Natural Water Collectors",
+    "Poorly Maintained Drainage",
+    "Trash Can - Waste Disposal",
+    "Trash Dump"
+  ],
+  "splits": {
+    "train": {
+      "images": 455,
+      "background_images": 0,
+      "objects": {
+        "Clogged Gutters": 1,
+        "Cluttered Areas with Stagnant Water": 13,
+        "Containers with Stagnant Water": 180,
+        "Natural Water Collectors": 715,
+        "Poorly Maintained Drainage": 1,
+        "Trash Can - Waste Disposal": 18,
+        "Trash Dump": 500
+      },
+      "images_per_class": {
+        "Clogged Gutters": 1,
+        "Cluttered Areas with Stagnant Water": 11,
+        "Containers with Stagnant Water": 140,
+        "Natural Water Collectors": 194,
+        "Poorly Maintained Drainage": 1,
+        "Trash Can - Waste Disposal": 15,
+        "Trash Dump": 97
+      }
+    },
+    "val": {
+      "images": 36,
+      "background_images": 0,
+      "objects": {
+        "Clogged Gutters": 0,
+        "Cluttered Areas with Stagnant Water": 1,
+        "Containers with Stagnant Water": 11,
+        "Natural Water Collectors": 37,
+        "Poorly Maintained Drainage": 0,
+        "Trash Can - Waste Disposal": 0,
+        "Trash Dump": 54
+      },
+      "images_per_class": {
+        "Clogged Gutters": 0,
+        "Cluttered Areas with Stagnant Water": 1,
+        "Containers with Stagnant Water": 11,
+        "Natural Water Collectors": 18,
+        "Poorly Maintained Drainage": 0,
+        "Trash Can - Waste Disposal": 0,
+        "Trash Dump": 6
+      }
+    },
+    "test": {
+      "images": 20,
+      "background_images": 0,
+      "objects": {
+        "Clogged Gutters": 0,
+        "Cluttered Areas with Stagnant Water": 0,
+        "Containers with Stagnant Water": 6,
+        "Natural Water Collectors": 48,
+        "Poorly Maintained Drainage": 0,
+        "Trash Can - Waste Disposal": 0,
+        "Trash Dump": 12
+      },
+      "images_per_class": {
+        "Clogged Gutters": 0,
+        "Cluttered Areas with Stagnant Water": 0,
+        "Containers with Stagnant Water": 6,
+        "Natural Water Collectors": 12,
+        "Poorly Maintained Drainage": 0,
+        "Trash Can - Waste Disposal": 0,
+        "Trash Dump": 3
+      }
+    }
+  },
+  "counts_note": "Object counts include fully parseable detection-label files only. Six polygon-containing training files require explicit format conversion before their objects can be included.",
+  "issue_counts": {
+    "polygon_label_files": 6,
+    "conflicting_annotation_groups": 21,
+    "cross_split_duplicate_groups": 31
+  },
+  "all_duplicate_groups": 132,
+  "near_duplicate_candidates": [
+    {
+      "images": [
+        "train/agua-parada_jpg.rf.adf55ab9754f0a5dab064704385a3450.jpg",
+        "val/caixadagua7_jpg.rf.f8704b028aceb0205e9112dce3e88ef0.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/aguaacumulada3_jpeg_jpg.rf.58686be61d3150ea46ade38b07449201.jpg",
+        "val/images-57-_jpg.rf.e03057e32da9a2effd56f5435245bca7.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/caixadagua13_jpg.rf.9108e9e45d5d1f6b07c5eee235b6b561.jpg",
+        "test/imagem4_jpg.rf.b0b9c7ed0810f6665ac849f1bbd65a63.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/caixadagua5_jpg.rf.585f4d651bec388afdb292a2e1398d09.jpg",
+        "val/Foto_031-2015-Caixa-dagua-WIKIMEDIA_jpg.rf.fe8363172901d9700a05cc29264409e5.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/caixadagua5_jpg.rf.a72d9f432fe34ab4bc1b1892de2221d3.jpg",
+        "val/Foto_031-2015-Caixa-dagua-WIKIMEDIA_jpg.rf.fe8363172901d9700a05cc29264409e5.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/caixadagua6_jpg.rf.82e91b044e785d7d3180b6520cd2384e.jpg",
+        "test/caixadaguasemtampa_jpg.rf.916aea7f301945b1d9de23b46c68a450.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/dengue-pneu_jpg.rf.0bb75487c2fd7360495c0fbf8f93020c.jpg",
+        "test/download-2-_jpg.rf.00caa64b1951c0acc03bdf97edda115c.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/dengue-pneu_jpg.rf.5d8bdd068b11bea960132f6d7c5990f6.jpg",
+        "test/download-2-_jpg.rf.00caa64b1951c0acc03bdf97edda115c.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/destaque-para-site-pneus-03-1-_jpg.rf.5356aea358bb2cf31f9bcc48b3277e2c.jpg",
+        "val/pneu2_jpg.rf.66a8643d974a875cfc8206df89930203.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/destaque-para-site-pneus-03-1-_jpg.rf.c1c498588994bf3ed9921e2ebb68f59e.jpg",
+        "val/pneu2_jpg.rf.66a8643d974a875cfc8206df89930203.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/images-2-_jpeg_jpg.rf.5e3526afa6dff7a5150db3275581c7dc.jpg",
+        "val/celiobange_e14a593113_jpg.rf.daf3b0a5c1ba7718e25927442baa57c5.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/images-2-_jpeg_jpg.rf.85a462e1e699fd14d05f34efc3ac85b5.jpg",
+        "val/celiobange_e14a593113_jpg.rf.daf3b0a5c1ba7718e25927442baa57c5.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/piscina-2_jpg.rf.99a5a33b8270cd0035684cc16f2cd249.jpg",
+        "test/images-37-_jpg.rf.d2b16eff94c90a22ab520122d11f761f.jpg"
+      ],
+      "hash_distance": 1
+    },
+    {
+      "images": [
+        "train/piscina-4_jpg.rf.13de6de44213c9a5f9a16470fb529050.jpg",
+        "val/images-24-_jpg.rf.946202392c8bb74fb1fcc6c6394ce479.jpg"
+      ],
+      "hash_distance": 0
+    },
+    {
+      "images": [
+        "train/th-4-_jpg.rf.100ad4f50035de399c260290732e755f.jpg",
+        "test/piscina-3_jpg.rf.aa24f336f7c7848ff9ae17c02853a641.jpg"
+      ],
+      "hash_distance": 0
+    }
+  ],
+  "errors": [
+    "train/Acao-da-Vigilancia-Sanitaria-Contra-Dengue-Foto-Julio-Diniz-14_jpg.rf.1cfa470c74621211ea7d7efa2006d108.jpg: label line 1: expected five finite numbers",
+    "train/DSC09740_jpg.rf.8ec141a03471511ca34fe53c558c5cf3.jpg: label line 1: expected five finite numbers",
+    "train/DSC09740_jpg.rf.e69990f0c1531e427e40c9900a700325.jpg: label line 1: expected five finite numbers",
+    "train/aguaparada9_jpeg_jpg.rf.72dcc83f01d37ba0e4cb3e911680f461.jpg: label line 1: expected five finite numbers",
+    "train/images_jpeg_jpg.rf.1a521d913e27e058ee692306aeb24a76.jpg: label line 2: expected five finite numbers",
+    "train/limpeza-caixa-de-agua-sanepar-litoral_jpg.rf.0c243d270c31167603e991925acddcbc.jpg: label line 1: expected five finite numbers",
+    "Identical images have inconsistent labels: train/DSCF1059_jpeg_jpg.rf.726a55fb08844b0e37b35b6ef0b9b0ce.jpg",
+    "Identical images have inconsistent labels: train/Dengue-01_64717_jpeg_jpg.rf.6c491bbb6c06ec5e8c159d416f5ceb5a.jpg",
+    "Exact image leakage across splits: train/Focos-2-1024x576_jpeg_jpg.rf.9fd373a8c834c00ccdbe8ee21675eb39.jpg, val/Focos-2-1024x576_jpeg_jpg.rf.a958dd082420c8c9c0ad03a375af4500.jpg",
+    "Identical images have inconsistent labels: train/Focos-2-1024x576_jpeg_jpg.rf.9fd373a8c834c00ccdbe8ee21675eb39.jpg",
+    "Exact image leakage across splits: train/Foto_031-2015-Caixa-dagua-WIKIMEDIA_jpg.rf.43deb31163fc9dc14d771dd58518aca2.jpg, val/Foto_031-2015-Caixa-dagua-WIKIMEDIA_jpg.rf.fe8363172901d9700a05cc29264409e5.jpg",
+    "Identical images have inconsistent labels: train/ae571d38-830d-4cae-a2d1-71dc74d54eee_600x400_jpeg_jpg.rf.0f7c41a698c8311e0904ec465a3c7fd9.jpg",
+    "Exact image leakage across splits: train/caixaaberta16_jpeg_jpg.rf.726fb93c996acaf227496d0646867157.jpg, test/caixaaberta16_jpeg_jpg.rf.09b33e74f5dca3c4b401c40011972677.jpg",
+    "Exact image leakage across splits: train/caixaaberta4_jpeg_jpg.rf.b9b558695e0d5a6a35249c29658f107b.jpg, val/caixaaberta4_jpeg_jpg.rf.28400991aa3ddeff68517b4290baea62.jpg",
+    "Exact image leakage across splits: train/caixadagua7_jpg.rf.3d09e16a979e5a5ce9006b66f622c6b2.jpg, val/caixadagua7_jpg.rf.f8704b028aceb0205e9112dce3e88ef0.jpg",
+    "Identical images have inconsistent labels: train/caixadagua7_jpg.rf.3d09e16a979e5a5ce9006b66f622c6b2.jpg",
+    "Identical images have inconsistent labels: train/caixadagua_aguaparada_jpg.rf.71b2301d37cfbf24f73213b32baa9722.jpg",
+    "Exact image leakage across splits: train/caixadaguasemtampa_jpg.rf.6a0a8ea2abc774997475713d193dbfed.jpg, test/caixadaguasemtampa_jpg.rf.916aea7f301945b1d9de23b46c68a450.jpg",
+    "Identical images have inconsistent labels: train/dengue-2_jpeg_jpg.rf.0510ca7de0167419f1f7bf497cb34a04.jpg",
+    "Exact image leakage across splits: train/depositphotos_207102234-stock-photo-standing-water-trapped-in-tire_jpg.rf.f6717e03bab9ad20bcbf773d7e793582.jpg, val/depositphotos_207102234-stock-photo-standing-water-trapped-in-tire_jpg.rf.d2539ff393a3ac401d1f042a22c3b65e.jpg",
+    "Identical images have inconsistent labels: train/download-1-_jpeg_jpg.rf.62a2369b47819fa619c14fa54849cf30.jpg",
+    "Exact image leakage across splits: train/download-2-_jpg.rf.a9424c49729ad3a8b170f0548899d5d1.jpg, test/download-2-_jpg.rf.00caa64b1951c0acc03bdf97edda115c.jpg",
+    "Exact image leakage across splits: train/download-3-_jpg.rf.8b900494936d7aee87c04beaec45a9c9.jpg, val/download-3-_jpg.rf.e077b46ab722c3344eddaa65fdd61919.jpg",
+    "Exact image leakage across splits: train/download-4-_jpg.rf.73fd79dce9ee56eb88a2ffbd3099ebe9.jpg, val/download-4-_jpg.rf.0bc026e8c5e7ae30d21b0ea3bbaf182d.jpg",
+    "Identical images have inconsistent labels: train/download-5-_jpg.rf.223f783285d87a44acd8205a0d1e3111.jpg",
+    "Exact image leakage across splits: train/dsc_0039_4_jpeg_jpg.rf.3576158cbb3feebc1b8a88ec4849c275.jpg, test/dsc_0039_4_jpeg_jpg.rf.366bcd5f505892018fdbb88f21d7d8b3.jpg",
+    "Identical images have inconsistent labels: train/dsc_0039_4_jpeg_jpg.rf.3576158cbb3feebc1b8a88ec4849c275.jpg",
+    "Identical images have inconsistent labels: train/eliminar-criaderos-mosquito_jpeg_jpg.rf.1d756a8e9c4a8d739112fdaf4664477f.jpg",
+    "Identical images have inconsistent labels: train/garrafa2_jpg.rf.22843d820bcbbed059e51e563add0811.jpg",
+    "Identical images have inconsistent labels: train/garrafa2_jpg.rf.2e5e9d55f4449a18694ed3a9af4b9132.jpg",
+    "Identical images have inconsistent labels: train/garrafa7_jpg.rf.348c11a5dac310e3684bd9f9f9e4acd5.jpg",
+    "Exact image leakage across splits: train/imagem14_jpg.rf.d2a4ab93113daddfab30243812670289.jpg, test/imagem14_jpg.rf.7026230f3cb71df6b5108dc8e5a08e2c.jpg",
+    "Exact image leakage across splits: train/imagem17_jpg.rf.6cc9c029b826ba4427e0f591b55b97d2.jpg, val/imagem17_jpg.rf.e1911a1c51c98cbd795965ee99e52fec.jpg",
+    "Identical images have inconsistent labels: train/imagem17_jpg.rf.6cc9c029b826ba4427e0f591b55b97d2.jpg",
+    "Exact image leakage across splits: train/imagem19_jpg.rf.c9ad3f22707e006cdc0d1cb225d247b9.jpg, val/imagem19_jpg.rf.64d9a7a8804f61189f940f9f1c1f6fa4.jpg",
+    "Identical images have inconsistent labels: train/imagem21_jpg.rf.4e8cf8e8d181306b7c966192e774d0d7.jpg",
+    "Exact image leakage across splits: train/imagem24_jpg.rf.90433709309362975c07975c23abfaf3.jpg, val/imagem24_jpg.rf.ca1bfde47290e58579b332fad4e4d8a2.jpg",
+    "Identical images have inconsistent labels: train/imagem2_jpg.rf.956f12dc0d1c5f2787781149aadbfa3d.jpg",
+    "Exact image leakage across splits: train/imagem4_jpg.rf.e04819238494a47cc56fd412f0fb8259.jpg, test/imagem4_jpg.rf.b0b9c7ed0810f6665ac849f1bbd65a63.jpg",
+    "Exact image leakage across splits: train/imagem6_jpg.rf.97ec4ab193bcf62ef8f8d26f4c54dcf4.jpg, test/imagem6_jpg.rf.0ad6e4ee94aade8cd49349f10d678705.jpg",
+    "Exact image leakage across splits: train/images-1-1-_jpg.rf.f82b089caa0dd5bc43a80767bfe9e1f5.jpg, val/images-1-1-_jpg.rf.40099ccc14db73f0337779f594353a60.jpg",
+    "Identical images have inconsistent labels: train/images-1-_jpeg_jpg.rf.46bf0821598bc6db2a385597e2de258f.jpg",
+    "Exact image leakage across splits: train/images-11-1-_jpg.rf.492af50b01832a942e4e658a2eea0da8.jpg, test/images-11-1-_jpg.rf.ad90b64a906ff5308a97ebd2d50b3895.jpg",
+    "Exact image leakage across splits: train/images-14-_jpg.rf.de5259c7cd464c9e714922eac4708284.jpg, val/images-14-_jpg.rf.ec0b9c8b4beaa9e037e13ff5b923f2cd.jpg",
+    "Exact image leakage across splits: train/images-15-_jpg.rf.2115ebf1819e1b15012faccf2e5b04db.jpg, val/images-15-_jpg.rf.e096083e37d506caaf07dea039ba3d35.jpg",
+    "Exact image leakage across splits: train/images-2-1-_jpg.rf.66b3d120e7fa58c6d1e0365759c79f9b.jpg, test/images-2-1-_jpg.rf.6869ebbcd84ce94f4f6a11e29f8d542a.jpg",
+    "Exact image leakage across splits: train/images-2-1-_jpg.rf.b61e2edc5187ded0bd68be943d134ed1.jpg, val/images-2-1-_jpg.rf.165059393564c14682c6b06598d52235.jpg",
+    "Exact image leakage across splits: train/images-24-_jpg.rf.cf544b0f377bdc385842cc5c8bc55a3a.jpg, val/images-24-_jpg.rf.946202392c8bb74fb1fcc6c6394ce479.jpg",
+    "Exact image leakage across splits: train/images-3-_jpg.rf.cba34f1499c99a8baed2cc9bdde35992.jpg, val/images-3-_jpg.rf.72bf7e8238b513586f308b3c31105611.jpg",
+    "Exact image leakage across splits: train/images-37-_jpg.rf.1f9881bcd809c979e94c0cc5b17d61a4.jpg, test/images-37-_jpg.rf.d2b16eff94c90a22ab520122d11f761f.jpg",
+    "Identical images have inconsistent labels: train/images-4-_jpeg_jpg.rf.0a9d4071fca0afe29323dbc25ecda3d0.jpg",
+    "Exact image leakage across splits: train/images-41-_jpg.rf.67c2a3d93b8e6a15d20e633864ad709a.jpg, val/images-41-_jpg.rf.99fc73481bd82ba92d2fd6da7e3bee6a.jpg",
+    "Identical images have inconsistent labels: train/images-5-_jpeg_jpg.rf.1ce987586c765c2caa86443b5bf9732e.jpg",
+    "Exact image leakage across splits: train/images-5-_jpg.rf.bac0df657fdb81cf3262c4fa38753289.jpg, val/images-5-_jpg.rf.f698743966cdd56d24a331bc9fa12112.jpg",
+    "Exact image leakage across splits: train/images-51-_jpg.rf.55cace8b0e1d09b19c08a17408f81dde.jpg, test/images-51-_jpg.rf.2e7e5c11f424dd1ebc517f766c45d220.jpg",
+    "Exact image leakage across splits: train/images-57-_jpg.rf.b9b38fa2dc951431fcf0baeae7636e65.jpg, val/images-57-_jpg.rf.e03057e32da9a2effd56f5435245bca7.jpg",
+    "Exact image leakage across splits: train/piscina-15_jpg.rf.348419dd43bd6df348a98094c3179035.jpg, val/images-26-_jpg.rf.adeee0226ceccd046a552c5d920f08d9.jpg",
+    "Identical images have inconsistent labels: train/piscina-15_jpg.rf.348419dd43bd6df348a98094c3179035.jpg"
+  ],
+  "coverage_warnings": [
+    "Sparse training class 'Clogged Gutters': fewer than 20 objects.",
+    "val: class 'Clogged Gutters' has no objects; its recall cannot be evaluated.",
+    "test: class 'Clogged Gutters' has no objects; its recall cannot be evaluated.",
+    "Sparse training class 'Cluttered Areas with Stagnant Water': fewer than 20 objects.",
+    "test: class 'Cluttered Areas with Stagnant Water' has no objects; its recall cannot be evaluated.",
+    "Sparse training class 'Poorly Maintained Drainage': fewer than 20 objects.",
+    "val: class 'Poorly Maintained Drainage' has no objects; its recall cannot be evaluated.",
+    "test: class 'Poorly Maintained Drainage' has no objects; its recall cannot be evaluated.",
+    "Sparse training class 'Trash Can - Waste Disposal': fewer than 20 objects.",
+    "val: class 'Trash Can - Waste Disposal' has no objects; its recall cannot be evaluated.",
+    "test: class 'Trash Can - Waste Disposal' has no objects; its recall cannot be evaluated."
+  ],
+  "training_status": "blocked_pending_dataset_revision",
+  "next_actions": [
+    "Preserve the original export and create a separate prepared revision.",
+    "Convert valid polygon coordinates to enclosing detection boxes and record every conversion.",
+    "Keep each duplicate group in one split and remove repeated copies.",
+    "Review conflicting annotations rather than arbitrarily selecting a label.",
+    "Review near-duplicate scenes and source provenance before fixing split membership.",
+    "Address rare-class coverage or document an explicitly narrower pilot label set before full training."
+  ]
+}

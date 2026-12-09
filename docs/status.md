@@ -33,9 +33,7 @@ and an explicit CLI entry point for training.
 
 ## Remaining project work
 
-1. Obtain the actual dataset ZIP or authorize its Roboflow export on the team's
-   machine. No dataset export or Roboflow credential was available here, so a
-   fresh audit and full project-data training have **not** been run.
+1. Dataset retrieval and the raw audit are complete. See the [actual export audit](audits/mosquito-v1.md). The export has duplicate overlap, annotation conflicts and six polygon-containing label files, so full project-data training remains blocked pending a revised dataset.
 2. Review coverage, exact and near duplicates, class definitions and scene groups;
    then create the training-ready dataset revision.
 3. Run baseline and DCCSP training on that revision, evaluate both, and choose

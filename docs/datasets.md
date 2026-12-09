@@ -18,6 +18,13 @@ The saved `YOLOv9_DCCSP_Colab.ipynb` run inspected during setup records 322 trai
 the saved run, not a fresh audit of a newly downloaded export. Never infer class
 names from those IDs without reading the corresponding `data.yaml`.
 
+## Fresh export findings
+
+The export was retrieved on 9 December 2026. Its actual label names differ from
+the current overview. The [version-specific audit](audits/mosquito-v1.md) records
+the authoritative names, counts and issues. Training is blocked until conversion,
+duplicate overlap and annotation conflicts have been addressed.
+
 ## Before real training
 
 1. Obtain an authorized dataset export; keep the publisher's attribution.
