@@ -3,6 +3,10 @@
 Initial software for a centralized UAV swarm that identifies **potential mosquito
 breeding sites**. The laptop handles detection; camera nodes supply images.
 
+A React ground-station dashboard is available in `frontend/`. See the
+[frontend setup guide](docs/frontend.md) to run the map-first workspace, upload
+images, review captures and explore its explicitly labelled demo mode.
+
 This first version includes a YOLO dataset auditor, local image capture/inference,
 a camera upload API with a recent-images viewer, and reproducible YOLOv9t versus
 experimental DCCSP training/evaluation commands. Mission planning, flight control,
@@ -144,3 +148,4 @@ Install the vision extra to include CPU forward/backward, custom checkpoint
 reload and inference integration tests. Those use synthetic inputs and random
 weights; they validate execution, not detection accuracy. See
 [implementation status](docs/status.md) for what has and has not been verified.
+

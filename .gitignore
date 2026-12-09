@@ -22,3 +22,9 @@ htmlcov/
 *.onnx
 *.engine
 *.zip
+
+# Frontend dependencies, builds and local browser-test output.
+node_modules/
+frontend/test-results/
+frontend/playwright-report/
+
