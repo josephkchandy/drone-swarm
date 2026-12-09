@@ -1,5 +1,22 @@
 # Implementation status — 9 December 2026
 
+## Frontend milestone — 9 December 2026, 11:04 AM IST
+
+- React/TypeScript dashboard added under `frontend/` in this repository.
+- Production build and frontend lint passed.
+- Frontend contract/component checks: **11 passed**.
+- Chromium browser integration checks: **3 passed**, covering a real PNG upload
+  through Vite to FastAPI, capture-only semantics, filtered JSON export, explicit
+  demo isolation, keyboard dialogs and mobile navigation/layout.
+- Existing core Python suite: **25 passed, 1 skipped** (optional vision dependency
+  unavailable in this environment); Python lint passed. No Python source changed.
+- Desktop and mobile screenshots are saved with the frontend documentation.
+
+The browser upload used a diagnostic image, without model weights. It verifies
+the frontend/receiver integration, not breeding-site detection accuracy. Live
+flight controls, positions and mission execution remain pending. See the
+[frontend setup and limitations](frontend.md).
+
 ## Verified in this implementation session
 
 - `ruff check src tests`: passed.
@@ -44,3 +61,4 @@ and an explicit CLI entry point for training.
 5. Collect an independent camera-domain pilot and test set before field claims.
 6. Integrate mission planning, swarm coordination, pose/location metadata and
    spatial risk mapping in later milestones.
+
