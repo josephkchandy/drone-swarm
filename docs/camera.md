@@ -1,8 +1,15 @@
 # Camera capture contract
 
-The ground station accepts images independently of camera hardware. C3/S3 identify
-the processor, not the camera sensor. No camera firmware is included until the
-board and sensor are identified.
+Hardware confirmed on **10 December 2026**: AI-Thinker ESP32-CAM with OV2640,
+mounted on an ESP32-CAM-MB USB programming shield. The separate S3 is for drone
+control. Camera firmware and laptop video recording are provided in the
+[camera setup guide](../firmware/esp32_cam_video/README.md).
+
+The camera serves a Wi-Fi MJPEG stream at `http://CAMERA_IP:81/stream` and a still
+JPEG at `/capture`. `swarm record` saves video and timestamps without inference.
+It does not submit the whole video to `/frames`: that existing receiver continues
+to accept one encoded still image per request. No physical-camera test has been
+performed by this implementation session.
 
 ## Local test without camera hardware
 
@@ -42,13 +49,12 @@ Actual inference uses `mode: "inference"`; an empty detections array means the
 model ran and returned no boxes at the configured threshold. `xyxy` coordinates
 refer to the decoded, EXIF-normalized image in pixels.
 
-## Hardware decision still needed
+## Hardware scope
 
-Espressif's C3 camera path supports SPI cameras. The parallel OV2640 module used
-on conventional ESP32-CAM boards is not a direct drop-in for the standard C3
-driver. An SPI camera/bridge may be possible, depending on the actual board.
-S3 supports parallel capture and the standard `esp32-camera` driver. Confirm
-camera connector/pinout, sensor and available PSRAM on the actual board.
+The provided firmware selects the AI-Thinker pinout and the original ESP32 chip.
+Do not flash it onto the S3 flight controller. VGA capture uses PSRAM; QVGA is a
+fallback if PSRAM is absent. The firmware uses no flight-controller connection.
 
 References: [supported interfaces](https://github.com/espressif/esp-video-components/blob/master/esp_cam_sensor/README.md),
 [camera driver](https://github.com/espressif/esp32-camera).
+

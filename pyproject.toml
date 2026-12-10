@@ -12,6 +12,7 @@ dependencies = ["Pillow>=10,<14", "PyYAML>=6,<7", "numpy>=1.26,<3"]
 [project.optional-dependencies]
 vision = ["ultralytics==8.3.168"]
 web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+video = ["opencv-python>=4.10,<5"]
 data = ["roboflow>=1.1,<2"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "httpx>=0.27,<1"]
 
@@ -23,10 +24,14 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["vision: requires optional PyTorch and Ultralytics dependencies"]
+markers = [
+    "vision: requires optional PyTorch and Ultralytics dependencies",
+    "video: requires optional OpenCV dependency",
+]
 
 [tool.ruff]
 line-length = 100
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+

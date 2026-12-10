@@ -22,3 +22,9 @@ htmlcov/
 *.onnx
 *.engine
 *.zip
+
+# Local camera Wi-Fi credentials and firmware build products.
+firmware/**/config.h
+firmware/**/build/
+.arduino/
+
