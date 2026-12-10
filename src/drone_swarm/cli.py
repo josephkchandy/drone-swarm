@@ -62,6 +62,15 @@ def parser():
     serve.add_argument("--port", type=int, default=8000)
     add_model_options(serve)
 
+    record = commands.add_parser("record", help="Record ESP32-CAM MJPEG video without ML")
+    record.add_argument("--url", required=True, help="Camera stream, e.g. http://192.168.1.50:81/stream")
+    record.add_argument("--output", type=Path, help="New session directory; defaults to runs/video/TIME")
+    record.add_argument("--device-id", default="esp32-cam-1")
+    record.add_argument("--seconds", type=float, default=60, help="Duration; 0 records until Ctrl+C")
+    record.add_argument("--fps", type=float, default=8, help="AVI playback FPS, not measured camera FPS")
+    record.add_argument("--timeout", type=float, default=5, help="Network read timeout in seconds")
+    record.add_argument("--save-frames", action="store_true", help="Also save untouched JPEG frames")
+
     train = commands.add_parser("train", help="Train a baseline or experimental DCCSP model")
     train.add_argument("data", type=Path)
     train.add_argument("--output", type=Path, required=True, help="New experiment directory")
@@ -132,6 +141,20 @@ def run(args):
         from .server import create_app
 
         uvicorn.run(create_app(args.output, make_detector(args)), host=args.host, port=args.port)
+    elif args.command == "record":
+        from .video import record_stream
+
+        print("Recording camera video without ML. Press Ctrl+C to stop.", file=sys.stderr)
+        directory, summary = record_stream(
+            args.url,
+            args.output,
+            device_id=args.device_id,
+            seconds=args.seconds,
+            fps=args.fps,
+            timeout=args.timeout,
+            save_frames=args.save_frames,
+        )
+        print(json.dumps({"directory": str(directory), **summary}, indent=2))
     elif args.command == "train":
         from .training import train
 
@@ -167,7 +190,7 @@ def main(argv=None):
         code = run(args)
     except ModuleNotFoundError as exc:
         print(
-            f"Missing optional dependency: {exc.name}. Install the web, vision or data extra as needed.",
+            f"Missing optional dependency: {exc.name}. Install the web, video, vision or data extra as needed.",
             file=sys.stderr,
         )
         code = 2
@@ -175,3 +198,4 @@ def main(argv=None):
         print(f"Error: {exc}", file=sys.stderr)
         code = 2
     raise SystemExit(code)
+

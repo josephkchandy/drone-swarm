@@ -25,6 +25,23 @@ before installing the vision extra. Use `--device 0` for the first CUDA GPU;
 commands default to CPU. Dataset auditing and capture do not need PyTorch:
 `python -m pip install -e ".[web,dev]"` is enough for those features.
 
+## ESP32-CAM video capture (no ML required)
+
+The camera hardware is **AI-Thinker ESP32-CAM + OV2640 + ESP32-CAM-MB shield**.
+The separate ESP32-S3 handles drone control. Flash the camera using the
+[firmware setup guide](firmware/esp32_cam_video/README.md), then record its Wi-Fi
+MJPEG stream on the laptop:
+
+```powershell
+python -m pip install -e ".[video]"
+swarm record --url http://CAMERA_IP:81/stream --seconds 60 --save-frames
+```
+
+Replace `CAMERA_IP` with the address shown by the camera's Serial Monitor.
+Recordings include `video.avi`, per-frame timestamps and session metadata; the
+optional original JPEGs can be used later for ML. The browser stream and recorder
+use one connection at a time. No trained model is needed to collect footage.
+
 ## 1. Get and audit the initial dataset
 
 The initial source is [Roboflow Mosquito Breeding Grounds, version 1](https://universe.roboflow.com/thesis-kjmym/mosquito-breeding-grounds/dataset/1),
@@ -144,3 +161,4 @@ Install the vision extra to include CPU forward/backward, custom checkpoint
 reload and inference integration tests. Those use synthetic inputs and random
 weights; they validate execution, not detection accuracy. See
 [implementation status](docs/status.md) for what has and has not been verified.
+
