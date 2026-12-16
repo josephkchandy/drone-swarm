@@ -9,7 +9,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from planner import arrived, plan
+from planner import arrived, survey
 from pymavlink import mavutil as mv
 
 M = mv.mavlink
@@ -148,6 +148,7 @@ async def flight(i, route, folder, log, ready, sensors, options):
                                 *[round(v, 2) for v in pos],
                                 label,
                                 options.altitude,
+                                options.layout,
                             ]
                         )
                     else:
@@ -264,9 +265,11 @@ async def main(options):
             ["id", "ms", "phase", "sensor", "v1", "v2", "v3", "v4", "v5", "v6"]
         )
         log = csv.writer(f)
-        log.writerow(["id", "ms", "east", "north", "alt", "phase", "target_m"])
+        log.writerow(
+            ["id", "ms", "east", "north", "alt", "phase", "target_m", "layout"]
+        )
         async with asyncio.TaskGroup() as group:
-            for i, route in enumerate(plan(), 1):
+            for i, route in enumerate(survey(options.layout), 1):
                 folder = Path(root) / str(i)
                 folder.mkdir()
                 group.create_task(
@@ -295,6 +298,7 @@ if __name__ == "__main__":
         default=3.0,
         help="Survey altitude in simulated metres",
     )
+    parser.add_argument("--layout", choices=["parallel", "aligned"], default="parallel")
     args = parser.parse_args()
     if not 2 <= args.altitude <= 30:
         parser.error("Select a survey height between 2 and 30 m")
