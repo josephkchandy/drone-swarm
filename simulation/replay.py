@@ -1,5 +1,6 @@
 """Render a successful tracks.csv run as an offline MP4."""
 
+import argparse
 import csv
 import subprocess
 from functools import lru_cache
@@ -17,12 +18,48 @@ def point(p):
     return (int(145 + p[0] * 9), int(460 - p[1] * 9))
 
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--sensors", help="Sensor CSV from the same run as tracks.csv")
+args = parser.parse_args()
+readings = [{} for _ in range(3)]
+if args.sensors:
+    with open(args.sensors) as f:
+        for r in csv.DictReader(f):
+            readings[int(r["id"]) - 1].setdefault(r["sensor"], []).append(
+                (int(r["ms"]), r)
+            )
+
+
+def summary(i, now):
+    def sample(key, field):
+        return next(
+            (
+                r[field]
+                for ms, r in reversed(readings[i].get(key, []))
+                if now - 500 <= ms <= now
+            ),
+            None,
+        )
+
+    gps = sample("GPS_RAW_INT", "v4") or "—"
+    flow = sample("OPTICAL_FLOW", "v3") or "—"
+    imu = "on" if sample("RAW_IMU", "v3") else "—"
+    dist = sample("RANGEFINDER", "v2")
+    height = (
+        "—"
+        if not dist
+        else ("out" if dist == "out_of_range" else f"{float(dist):.2f} m")
+    )
+    return f"Sat {gps}   IMU {imu}   Flow Q {flow}   ToF* {height}"
+
+
 routes = plan()
 traces = [[], [], []]
 with open("tracks.csv") as stream:
     for row in list(csv.reader(stream))[1:]:
         i = int(row[0]) - 1
         ms = int(row[1])
+        target = float(row[6]) if len(row) > 6 else 10.0
         p = tuple(map(float, row[2:5]))
         traces[i].append((ms, p, row[5]))
 visits = []
@@ -32,7 +69,9 @@ for route, trace in zip(routes, traces, strict=True):
             next(
                 t
                 for t, p, s in trace
-                if s == f"cell {j}" and arrived(p, g, 2.01) and abs(p[2] - 10) <= 1.51
+                if s == f"cell {j}"
+                and arrived(p, g, 2.01)
+                and abs(p[2] - target) <= 1.51
             )
             for j, g in enumerate(route)
         ]
@@ -116,10 +155,14 @@ with subprocess.Popen(
             if now >= tr[-1][0]:
                 state = "Landed"
             label(left, 587, f"{state}    ·    {max(0, p[2]):.1f} m altitude")
+            if args.sensors:
+                label(left, 622, summary(i, now), 16, col)
         label(
             60,
-            661,
-            "Simulated GPS positions   •   Grid spacing 10 m   •   Each flight aligned by autopilot boot time",
+            666,
+            "* ToF is a range proxy. Flow Q is optical-flow quality. A dash indicates no recent valid sample."
+            if args.sensors
+            else "Simulated GPS positions   •   Grid spacing 10 m   •   Each flight aligned by autopilot boot time",
             19,
             "#9ab7cc",
         )
