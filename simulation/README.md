@@ -54,3 +54,9 @@ In sensors-PROFILE.csv, ms is the most recent autopilot boot time observed. Fiel
 | RANGEFINDER | Positive distance in metres, capped proxy reading or out_of_range |
 
 See [ArduPilot simulated peripherals](https://ardupilot.org/dev/docs/adding_simulated_devices.html). The ESP-Drone hardware requires separate verification of onboard stabilization, networking and position feedback.
+
+## Parallel area survey
+
+The default layout divides one 12 × 4 grid into three 4 × 4 sectors. The west aircraft sweeps rows, the centre aircraft sweeps columns and the east aircraft spirals inward. All three work concurrently. Each has 16 unique targets, 150 m of planned travel between targets and a separate home. Return distances vary. These patterns illustrate independent assignments without claiming a speed advantage.
+
+Use `--layout aligned` with run.py for the previous three row sweeps. The replay reads the layout from tracks.csv and treats older recordings as aligned. A cell changes colour after its centre meets the waypoint tolerance. This indicates sampling progress only. Camera footprint and image coverage are outside this test.
