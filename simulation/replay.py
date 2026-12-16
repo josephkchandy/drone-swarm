@@ -6,7 +6,7 @@ import subprocess
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFont
-from planner import arrived, plan
+from planner import arrived, survey
 
 
 @lru_cache
@@ -53,15 +53,25 @@ def summary(i, now):
     return f"Sat {gps}   IMU {imu}   Flow Q {flow}   ToF* {height}"
 
 
-routes = plan()
+layout = None
 traces = [[], [], []]
 with open("tracks.csv") as stream:
     for row in list(csv.reader(stream))[1:]:
+        mode = row[7] if len(row) > 7 else "aligned"
+        if layout and layout != mode:
+            raise ValueError("Mixed survey layouts")
+        layout = mode
         i = int(row[0]) - 1
         ms = int(row[1])
         target = float(row[6]) if len(row) > 6 else 10.0
         p = tuple(map(float, row[2:5]))
         traces[i].append((ms, p, row[5]))
+routes = survey(layout)
+patterns = (
+    ["Row sweep", "Column sweep", "Inward spiral"]
+    if layout == "parallel"
+    else ["Row sweep"] * 3
+)
 visits = []
 for route, trace in zip(routes, traces, strict=True):
     visits.append(
@@ -117,27 +127,47 @@ with subprocess.Popen(
         def label(x, y, text, size=21, color="#d8e6f1", d=d):
             d.text((x, y), text, font=font(size), fill=color)
 
-        label(54, 30, "Three-drone survey", 36)
+        completed = sum(t <= now for section in visits for t in section)
+        label(54, 18, "Parallel area survey", 36)
+        label(775, 25, f"{completed} / 48 points", 24, "#8ce4cf")
+        d.rounded_rectangle((775, 66, 965, 72), 3, "#24394e")
+        if completed:
+            d.rounded_rectangle(
+                (775, 66, 775 + round(190 * completed / 48), 72), 3, "#8ce4cf"
+            )
         label(
             55,
-            83,
+            68,
             "ArduCopter SITL   /   MAVLink telemetry replay   /   4× speed",
             20,
             "#9ab7cc",
         )
-        label(1010, 48, f"{(min(now, end) - start) / 1000:05.1f} s", 32)
-        d.rounded_rectangle((54, 135, 1226, 520), 16, "#102533")
-        for x in range(145, 1140, 90):
-            d.line((x, 156, x, 495), "#254050")
-        for y in range(190, 461, 90):
-            d.line((92, y, 1188, y), "#254050")
+        label(1055, 29, f"{(min(now, end) - start) / 1000:05.1f} s", 32)
         for i, (route, tr, col) in enumerate(zip(routes, traces, colors, strict=True)):
             pts = [point(p) for t, p, s in tr if t <= now]
             t, p, s = next(r for r in reversed(tr) if r[0] <= now)
-            d.line(list(map(point, route)), "#486073", 2)
+            total = sum(v <= now for v in visits[i])
+            left = 100 + 360 * i
+            label(
+                left + 3,
+                106,
+                ["WEST", "CENTRE", "EAST"][i] + "   /   " + patterns[i],
+                19,
+                col,
+            )
+            for j, g in enumerate(route):
+                x, y = point(g)
+                fill = (
+                    ["#17506a", "#463660", "#155242"][i]
+                    if j < total
+                    else ["#102b3d", "#201f39", "#102d2b"][i]
+                )
+                d.rectangle((x - 44, y - 44, x + 44, y + 44), fill)
+            d.rectangle((left + 1, 145, left + 358, 505), outline=col, width=2)
+            d.line(list(map(point, route)), "#52697a", 2)
             if len(pts) > 1:
                 d.line(pts, col, 4)
-            total = sum(v <= now for v in visits[i])
+
             for j, g in enumerate(route):
                 x, y = point(g)
                 d.ellipse(
@@ -149,17 +179,23 @@ with subprocess.Popen(
             x, y = point(p)
             d.ellipse((x - 17, y - 17, x + 17, y + 17), "#071621", col, 3)
             d.text((x, y), str(i + 1), font=font(20), anchor="mm", fill="white")
-            left = 65 + i * 397
-            label(left, 545, f"UAV {i + 1}    /    {total} of 16 points", 23, col)
+            left = 104 + i * 360
+            label(left, 530, f"UAV {i + 1}    /    {total} of 16 points", 23, col)
             state = "Survey" if s.startswith("cell") else s.capitalize()
             if now >= tr[-1][0]:
                 state = "Landed"
-            label(left, 587, f"{state}    ·    {max(0, p[2]):.1f} m altitude")
+            label(left, 568, f"{state}    ·    {max(0, p[2]):.1f} m altitude")
             if args.sensors:
-                label(left, 622, summary(i, now), 16, col)
+                label(left, 604, summary(i, now), 16, col)
         label(
-            60,
-            666,
+            104,
+            640,
+            "Shaded cells mark visited centres. Lines show flight tracks. Grid spacing 10 m.",
+            19,
+        )
+        label(
+            104,
+            668,
             "* ToF is a range proxy. Flow Q is optical-flow quality. A dash indicates no recent valid sample."
             if args.sensors
             else "Simulated GPS positions   •   Grid spacing 10 m   •   Each flight aligned by autopilot boot time",
